@@ -21,7 +21,7 @@
 class Io_devices {
 public:
     /* Public interface */
-	void    Initialize();
+    void    Initialize();
     uint8_t Read_device(uint8_t device_number);
     void    Write_device(uint8_t device_number, uint8_t data);
     void    UpdateSounds();

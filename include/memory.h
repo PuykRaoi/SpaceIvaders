@@ -1,7 +1,7 @@
 /*
  * File: memory.h
  * Description: Abstracts the memory connected to the 8080 cpu.
- * */
+ */
 
 #include <string>
 

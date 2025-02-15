@@ -25,18 +25,18 @@ typedef struct ConditionCodes {
 class CPU_8080 {
 public:
     /* Public interface */
-	void Initialize();
-	void ExecuteInstruction(uint8_t opcode);
-	void EmulateCycles(uint32_t num_cycles);
+    void Initialize();
+    void ExecuteInstruction(uint8_t opcode);
+    void EmulateCycles(uint32_t num_cycles);
     bool Running();
     void Interrupt(uint8_t opcode);
     void Connect(Io_devices* devices, Memory* memory);
 
     /* Memory Read and Write interface */
     uint8_t MemoryRead(uint16_t address);
-    void MemoryWrite(uint16_t address, uint8_t data);
+    void    MemoryWrite(uint16_t address, uint8_t data);
     /* Internal functions */
-    void RegularInstruction();
+    void    RegularInstruction();
 
 
 private:
@@ -65,8 +65,8 @@ public:
     // interrupt enable
     uint8_t     int_enable;
 
-    long int instructions_executed;
-    long int cycles;
+    long int    instructions_executed;
+    long int    cycles;
 
     // For debugging
     bool halted = false;
@@ -161,13 +161,13 @@ public:
     void CMC();                                     //
 
     // Internal
-    bool Parity(uint8_t byte);
-    void logical_flags(uint8_t result);
-    void addition_flags(uint8_t a, uint8_t b, uint8_t cy);
-    void subtraction_flags(uint8_t a, uint8_t b, uint8_t cy);
+    bool    Parity(uint8_t byte);
+    void    logical_flags(uint8_t result);
+    void    addition_flags(uint8_t a, uint8_t b, uint8_t cy);
+    void    subtraction_flags(uint8_t a, uint8_t b, uint8_t cy);
     uint8_t read_rp(uint8_t r1, uint8_t r2);
     uint8_t ReadFromRegPair(uint8_t& hi, uint8_t& lo);
-    void ZSPFlags(uint8_t result);
+    void    ZSPFlags(uint8_t result);
 };
 
 

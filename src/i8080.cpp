@@ -381,21 +381,21 @@ void CPU_8080::logical_flags(uint8_t result)
 void CPU_8080::addition_flags(uint8_t i_a, uint8_t i_b, uint8_t cy)
 {
     uint16_t sum = (uint16_t)i_a + (uint16_t)i_b + cy;
-	cc.z = ((uint8_t)(i_a + i_b + cy) == 0);
-	cc.s = ((sum & 0x80) == 0x80);
-	cc.p = (Parity(sum & 0xff));
-	uint16_t carry = sum ^ i_a ^ i_b;
-	/* cc.cy = (carry & (1 << 8)); */
-	cc.cy = sum > 0xff;
+    cc.z = ((uint8_t)(i_a + i_b + cy) == 0);
+    cc.s = ((sum & 0x80) == 0x80);
+    cc.p = (Parity(sum & 0xff));
+    uint16_t carry = sum ^ i_a ^ i_b;
+    /* cc.cy = (carry & (1 << 8)); */
+    cc.cy = sum > 0xff;
     /* cc.ac = (carry & (1 << 4)); */
 }
 
 void CPU_8080::subtraction_flags(uint8_t i_a, uint8_t i_b, uint8_t i_cy)
 {
     uint16_t dif = (uint16_t)i_a - (uint16_t)i_b - i_cy;
-	cc.z = (dif == 0);
-	cc.s = ((dif & 0x80) == 0x80);
-	cc.p = (Parity((uint8_t)(i_a - i_b - i_cy)));
-	cc.cy = (i_a < (i_b + i_cy)) ? 1 : 0;
-	cc.ac = ~(i_a ^ i_b ^ dif) & 0x10;
+    cc.z = (dif == 0);
+    cc.s = ((dif & 0x80) == 0x80);
+    cc.p = (Parity((uint8_t)(i_a - i_b - i_cy)));
+    cc.cy = (i_a < (i_b + i_cy)) ? 1 : 0;
+    cc.ac = ~(i_a ^ i_b ^ dif) & 0x10;
 }

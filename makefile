@@ -35,8 +35,8 @@ OFLAGS  = $(LIBDIRS) -lm -lpthread -lncurses
 # SFML Build, Use: $ make LIB_SFML=1
 ###################################################################
 ifeq ($(SYSLIB),SFML)
-	OFLAGS  += -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
-	CFLAGS	+= -DLIB_SFML
+    OFLAGS  += -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
+    CFLAGS  += -DLIB_SFML
 endif
 ###################################################################
 
@@ -44,8 +44,8 @@ endif
 # SDL Build, Use: $ make LIB_SDL=1
 ###################################################################
 ifeq ($(SYSLIB),SDL)
-	OFLAGS  += -lSDL2 `pkg-config --cflags --libs sdl2` -lSDL2_mixer
-	CFLAGS	+= -DLIB_SDL
+    OFLAGS  += -lSDL2 `pkg-config --cflags --libs sdl2` -lSDL2_mixer
+    CFLAGS  += -DLIB_SDL
 endif
 ###################################################################
 
@@ -59,19 +59,19 @@ CFLAGS += -DCONTROLS_ENABLED
 
 # rule for the main program
 $(TARGET): $(OBJECTS)
-	@mkdir -p $(TARGETDIR)
-	@echo "Linking..."
-	@echo "  Linking $(TARGET)"; $(CC) $^ -o $(TARGET) $(LIB) $(OFLAGS) $(CFLAGS)
+    @mkdir -p $(TARGETDIR)
+    @echo "Linking..."
+    @echo "  Linking $(TARGET)"; $(CC) $^ -o $(TARGET) $(LIB) $(OFLAGS) $(CFLAGS)
 
 # rule for the object files
 $(BUILDDIR)/%.o: $(SRCDIR)/%.$(SRCEXT)
-	@mkdir -p $(BUILDDIR)
-	@echo "Compiling $<..."; $(CC) $(CFLAGS) $(INC) -c -o $@ $<
+    @mkdir -p $(BUILDDIR)
+    @echo "Compiling $<..."; $(CC) $(CFLAGS) $(INC) -c -o $@ $<
 
 install: $(TARGET)
-	install $(TARGET) $(INSTALLBINDIR)
+    install $(TARGET) $(INSTALLBINDIR)
 
 clean:
-	@echo "Cleaning $(TARGET)..."; $(RM) -r $(BUILDDIR) $(TARGET)
+    @echo "Cleaning $(TARGET)..."; $(RM) -r $(BUILDDIR) $(TARGET)
 
 .PHONY: clean

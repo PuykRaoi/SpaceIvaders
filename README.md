@@ -25,3 +25,13 @@ $ cd unit
 $ make
 $ ./unit
 ```
+
+## Controls
+- c         : Insert a coin
+- Enter     : Start button
+- Arrows    : Move left, right
+- Space     : Shoot
+
+## TODO;s
+- Convert function LoadRom to proper C++.
+- Add support for Joystick, revamp input handling
