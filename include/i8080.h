@@ -6,11 +6,11 @@
 #ifndef I8080_H
 #define I8080_H
 
+#include "memory.h"
 #include <cstdint>
 
 // Forward declarations
 class Io_devices;
-class Memory;
 
 // Processor flags
 typedef struct ConditionCodes {
@@ -25,6 +25,7 @@ typedef struct ConditionCodes {
 class CPU_8080 {
 public:
     /* Public interface */
+    CPU_8080();
     void Initialize();
     void ExecuteInstruction(uint8_t opcode);
     void EmulateCycles(uint32_t num_cycles);
@@ -35,12 +36,46 @@ public:
     /* Memory Read and Write interface */
     uint8_t MemoryRead(uint16_t address);
     void    MemoryWrite(uint16_t address, uint8_t data);
+    uint8_t ReadMemoryAt(uint16_t address);
+    void    WriteMemoryAt(uint16_t address, uint8_t data);
+
+    uint8_t Get_a() const { return a; }
+    uint8_t Get_b() const { return b; }
+    uint8_t Get_c() const { return c; }
+    uint8_t Get_d() const { return d; }
+    uint8_t Get_e() const { return e; }
+    uint8_t Get_h() const { return h; }
+    uint8_t Get_l() const { return l; }
+    uint16_t Get_sp() const { return sp; }
+    uint16_t Get_pc() const { return pc; }
+    bool Get_z() const { return cc.z; }
+    bool Get_s() const { return cc.s; }
+    bool Get_p() const { return cc.p; }
+    bool Get_cy() const { return cc.cy; }
+    bool Get_ac() const { return cc.ac; }
+
+    void Set_a(uint8_t value) { a = value; }
+    void Set_b(uint8_t value) { b = value; }
+    void Set_c(uint8_t value) { c = value; }
+    void Set_d(uint8_t value) { d = value; }
+    void Set_e(uint8_t value) { e = value; }
+    void Set_h(uint8_t value) { h = value; }
+    void Set_l(uint8_t value) { l = value; }
+    void Set_sp(uint16_t value) { sp = value; }
+    void Set_pc(uint16_t value) { pc = value; }
+    void Set_z(bool value) { cc.z = value; }
+    void Set_s(bool value) { cc.s = value; }
+    void Set_p(bool value) { cc.p = value; }
+    void Set_cy(bool value) { cc.cy = value; }
+    void Set_ac(bool value) { cc.ac = value; }
+
     /* Internal functions */
     void    RegularInstruction();
 
 
 private:
     // External devices class connected to the cpu
+    Memory      m_default_memory;
     Io_devices* devices;
     Memory *    m_memory;
 

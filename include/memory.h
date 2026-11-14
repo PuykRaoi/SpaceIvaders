@@ -3,6 +3,10 @@
  * Description: Abstracts the memory connected to the 8080 cpu.
  */
 
+#ifndef MEMORY_H
+#define MEMORY_H
+
+#include <cstdint>
 #include <string>
 
 class Memory {
@@ -15,3 +19,5 @@ public:
 private:
     uint8_t memory[0x4000];
 };
+
+#endif

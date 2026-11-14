@@ -18,13 +18,17 @@ $ make install
 ```
 $ emu8080
 ```
-## Build the unit tests
-Tests are currently broken.
+## Run the CPU unit tests
+Configure and build the tests with CMake from the repository root:
+
+```powershell
+cmake -S . -B build\cmake
+cmake --build build\cmake --target cpu_unit_tests --config Debug
+ctest --test-dir build\cmake -C Debug --output-on-failure
 ```
-$ cd unit
-$ make
-$ ./unit
-```
+
+On the first configure, CMake fetches GoogleTest into the build directory. A C++
+compiler and Git are required. The CPU unit tests do not require SFML.
 
 ## Controls
 - c         : Insert a coin

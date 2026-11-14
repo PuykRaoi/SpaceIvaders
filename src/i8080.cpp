@@ -1,8 +1,17 @@
 #include "i8080.h"
 #include "memory.h"
 
+CPU_8080::CPU_8080()
+    : m_default_memory(), devices(nullptr), m_memory(&m_default_memory)
+{
+}
+
 void CPU_8080::Initialize()
 {
+    if (m_memory == &m_default_memory) {
+        m_default_memory.Initialize();
+    }
+
     // Initialize registers, stacks, pc and flags
     a  = 0;
     b  = 0;
@@ -15,8 +24,10 @@ void CPU_8080::Initialize()
     pc = 0;
     cc = {0,0,0,0,0,0};
     int_enable = 0;
+    halted = false;
 
     instructions_executed = 0;
+    cycles = 0;
 }
 
 void CPU_8080::UnimplementedInstruction(uint8_t opcode)
@@ -361,6 +372,16 @@ uint8_t CPU_8080::MemoryRead(uint16_t address)
 void CPU_8080::MemoryWrite(uint16_t address, uint8_t data)
 {
     m_memory->Write(address, data);
+}
+
+uint8_t CPU_8080::ReadMemoryAt(uint16_t address)
+{
+    return MemoryRead(address);
+}
+
+void CPU_8080::WriteMemoryAt(uint16_t address, uint8_t data)
+{
+    MemoryWrite(address, data);
 }
 
 void CPU_8080::Connect(Io_devices* l_devices, Memory* i_memory)
