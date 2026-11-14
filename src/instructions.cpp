@@ -100,6 +100,28 @@ void CPU_8080::ACI(uint8_t data)
     pc += 2;
 }
 
+void CPU_8080::DAA()
+{
+    const uint8_t original = a;
+    uint8_t correction = 0;
+    const bool carry_in = cc.cy;
+
+    if ((original & 0x0f) > 9 || cc.ac) {
+        correction |= 0x06;
+    }
+    if (original > 0x99 || carry_in) {
+        correction |= 0x60;
+    }
+
+    const uint16_t result = static_cast<uint16_t>(original) + correction;
+    a = static_cast<uint8_t>(result);
+    cc.ac = ((original & 0x0f) + (correction & 0x0f)) > 0x0f;
+    cc.cy = carry_in || result > 0xff;
+    ZSPFlags(a);
+    pc += 1;
+    cycles += 4;
+}
+
 // Subtract immediate from A
 void CPU_8080::SUI(uint8_t data)
 {

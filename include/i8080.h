@@ -163,6 +163,7 @@ public:
     void DAD_SP();
     void ADI(uint8_t data);                         // Tested
     void ACI(uint8_t data);                         // Tested
+    void DAA();
     void SUI(uint8_t data);                         // Tested
     void SUB_r(uint8_t& r);                         // Tested
     void SBB_r(uint8_t& r);                         // Tested

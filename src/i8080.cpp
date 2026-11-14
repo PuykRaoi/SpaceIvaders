@@ -111,7 +111,7 @@ void CPU_8080::ExecuteInstruction(uint8_t opcode)
         case 0x24:    INR_r (h);                                  break;
         case 0x25:    DCR_r (h);                                  break;
         case 0x26:      MVI (h, BYTE1);                           break;
-        case 0x27: pc+=1; break; //TODO SKIP!
+        case 0x27:            DAA ();                               break;
         /*   0x28: - */
         case 0x29:      DAD (h, l);                               break;
         case 0x2a:     LHLD (BYTE2, BYTE1);                       break;
@@ -405,10 +405,8 @@ void CPU_8080::addition_flags(uint8_t i_a, uint8_t i_b, uint8_t cy)
     cc.z = ((uint8_t)(i_a + i_b + cy) == 0);
     cc.s = ((sum & 0x80) == 0x80);
     cc.p = (Parity(sum & 0xff));
-    uint16_t carry = sum ^ i_a ^ i_b;
-    /* cc.cy = (carry & (1 << 8)); */
     cc.cy = sum > 0xff;
-    /* cc.ac = (carry & (1 << 4)); */
+    cc.ac = ((i_a & 0x0f) + (i_b & 0x0f) + cy) > 0x0f;
 }
 
 void CPU_8080::subtraction_flags(uint8_t i_a, uint8_t i_b, uint8_t i_cy)

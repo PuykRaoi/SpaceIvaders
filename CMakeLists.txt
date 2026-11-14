@@ -68,6 +68,7 @@ if(BUILD_TESTING)
         unit/test_add.cpp
         unit/test_branch.cpp
         unit/test_call.cpp
+        unit/test_daa.cpp
         unit/test_inc_dec.cpp
         unit/test_io_special.cpp
         unit/test_logical.cpp
