@@ -8,6 +8,37 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CTest)
 
+option(BUILD_SPACE_INVADERS "Build the SFML-based Space Invaders game" OFF)
+
+if(BUILD_SPACE_INVADERS)
+    set(_space_invaders_sfml_config_dir "C:/Libraries/SFML-2.6.2/lib/cmake/SFML")
+    if((NOT SFML_DIR OR SFML_DIR MATCHES "-NOTFOUND$") AND
+       EXISTS "${_space_invaders_sfml_config_dir}/SFMLConfig.cmake")
+        set(SFML_DIR "${_space_invaders_sfml_config_dir}" CACHE PATH
+            "Directory containing SFMLConfig.cmake" FORCE)
+    endif()
+
+    find_package(SFML 2 CONFIG REQUIRED COMPONENTS graphics window system audio)
+
+    add_executable(space_invaders
+        src/main.cpp
+        src/i8080.cpp
+        src/instructions.cpp
+        src/io_devices.cpp
+        src/memory.cpp
+        src/platform_sfml.cpp
+    )
+    target_include_directories(space_invaders PRIVATE include)
+    target_compile_definitions(space_invaders PRIVATE LIB_SFML CONTROLS_ENABLED)
+    target_link_libraries(space_invaders PRIVATE
+        sfml-graphics
+        sfml-window
+        sfml-system
+        sfml-audio
+    )
+    set_property(TARGET space_invaders PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+endif()
+
 add_executable(cpu_diagnostic
     cpu_test/cpu_diagnostic.cpp
     src/i8080.cpp

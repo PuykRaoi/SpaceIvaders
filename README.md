@@ -1,23 +1,32 @@
-# SpaceIvaders
+# SpaceInvaders
 Space invaders emulator with C++ and SFML
 
-## Build the project
-Edit `Makefile` and select between using SFML
+## Build and run the game
+The SFML game target is optional and requires SFML 2 (graphics, window, system,
+and audio) to be installed and discoverable by CMake. No SFML installation is
+performed by this project.
+
+```powershell
+cmake -S . -B build\sfml-win32 -A Win32 -DBUILD_SPACE_INVADERS=ON
+cmake --build build\sfml-win32 --target space_invaders --config Debug
+$env:PATH = "C:\Libraries\SFML-2.6.2\bin;$env:PATH"
+.\build\sfml-win32\Debug\space_invaders.exe
 ```
-SYSLIB := SFML
+
+The downloaded SFML binaries are 32-bit, so configure a Win32 build in a new
+build directory (CMake cannot change the architecture of an existing build
+directory). CMake automatically checks `C:\Libraries\SFML-2.6.2`. To use SFML
+from a different location, set `SFML_DIR` to the directory containing
+`SFMLConfig.cmake`, for example:
+
+```powershell
+cmake -S . -B build\cmake -DBUILD_SPACE_INVADERS=ON -DSFML_DIR="D:\Libraries\SFML\lib\cmake\SFML"
 ```
-or using SDL:
-```
-SYSLIB := SDL
-```
-After that, just call `make`:
-```
-$ make install
-```
-## Run the project
-```
-$ emu8080
-```
+
+Run the executable from the repository root so it can find the `invaders` ROM
+and `sounds` directory. The game target is disabled by default; CPU tests and
+the diagnostic can be built without SFML.
+
 ## Run the CPU unit tests
 Configure and build the tests with CMake from the repository root:
 
