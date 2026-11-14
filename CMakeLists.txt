@@ -8,6 +8,19 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 include(CTest)
 
+add_executable(cpu_diagnostic
+    cpu_test/cpu_diagnostic.cpp
+    src/i8080.cpp
+    src/instructions.cpp
+    src/memory.cpp
+    unit/test_support/io_devices.cpp
+)
+target_include_directories(cpu_diagnostic PRIVATE
+    unit/test_support
+    include
+)
+set_property(TARGET cpu_diagnostic PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+
 if(BUILD_TESTING)
     include(FetchContent)
 
