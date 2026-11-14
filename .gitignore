@@ -5,3 +5,4 @@ memdump
 *.swo
 bin/emu8080
 unit/unittest
+build/
